@@ -63,15 +63,13 @@ public class BinarySearchTree<T extends Comparable<T>> implements SortedCollecti
 
     private boolean containsHelper(Comparable<T> data, BinaryNode<T> subtree){
         if(subtree != null){
-            if(subtree.getLeft() != null && data.compareTo(subtree.getLeft().getData()) < 0){
+            if(subtree.getLeft() != null && data.compareTo(subtree.getData()) < 0){
                 return containsHelper(data, subtree.getLeft());
             }
-            else if (subtree.getRight() != null && data.compareTo(subtree.getLeft().getData()) > 0){
+            else if (subtree.getRight() != null && data.compareTo(subtree.getData()) > 0){
                 return containsHelper(data, subtree.getRight());
             }
-            else{
-                return true;
-            }
+            else return data.compareTo(subtree.getData()) == 0;
         }
         return false;
     }
